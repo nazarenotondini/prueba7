@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naza Tondini — Portfolio (Sound Design · Game Audio · Composición)</title>
+  <meta name="description" content="Portfolio profesional de Nazareno (Naza) Tondini: diseño sonoro, game audio y composición/arreglos. Escuchá mis producciones y contactame para tu proyecto." />
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+    :root{
+      --bg:#fafafa;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --muted2:#64748b;
+      --border:rgba(15,23,42,.10);
+      --shadow:0 10px 30px rgba(2,6,23,.08);
+      --accent:#ec4899; /* pink */
+      --accent2:#6366f1; /* indigo */
+      --ring:0 0 0 4px rgba(236,72,153,.18);
+      --radius:18px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 18% 6%, rgba(236,72,153,.10), transparent 60%),
+        radial-gradient(900px 600px at 85% 12%, rgba(99,102,241,.10), transparent 62%),
+        var(--bg);
+      line-height:1.5;
+    }
+
+    a{color:inherit; text-decoration:none}
+    a:focus-visible, button:focus-visible{outline:none; box-shadow:var(--ring); border-radius:12px}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .section{padding:72px 0}
+    .section.tight{padding:56px 0}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:rgba(250,250,250,.78);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .brand strong{font-size:14px; letter-spacing:.2px}
+    .brand span{font-size:12px; color:var(--muted2)}
+    .links{display:flex; gap:14px; align-items:center}
+    .links a{
+      font-size:13px; color:var(--muted);
+      padding:10px 10px; border-radius:12px;
+      transition:background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .links a:hover{background:rgba(2,6,23,.05); color:var(--text)}
+    .links a.active{background:rgba(236,72,153,.10); color:var(--text)}
+    .nav-cta{
+      display:flex; align-items:center; gap:10px;
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:var(--card);
+      color:var(--text);
+      box-shadow:0 1px 0 rgba(2,6,23,.02);
+      font-size:13px;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 25px rgba(2,6,23,.08)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(236,72,153,1), rgba(99,102,241,1));
+      color:white;
+      border-color:transparent;
+    }
+    .btn.primary:hover{box-shadow:0 14px 30px rgba(99,102,241,.18)}
+    .btn.ghost{background:transparent}
+    .btn.small{padding:10px 12px; border-radius:12px}
+    .btn.disabled{opacity:.55; cursor:not-allowed; transform:none !important; box-shadow:none !important}
+    .hamburger{
+      display:none; width:42px; height:42px;
+      border-radius:14px;
+    }
+
+    /* Hero */
+    .hero{
+      padding:42px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .hero-copy{
+      padding:10px 0;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:12px; color:var(--muted);
+      background:rgba(2,6,23,.04);
+      border:1px solid var(--border);
+      padding:8px 12px; border-radius:999px;
+      width:fit-content;
+    }
+    .kicker b{color:var(--text)}
+    h1{
+      margin:0;
+      font-size:clamp(30px, 3.3vw, 46px);
+      line-height:1.08;
+      letter-spacing:-.02em;
+    }
+    .lead{
+      margin:0;
+      color:var(--muted);
+      font-size:15.5px;
+      max-width:52ch;
+    }
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+      margin-top:6px;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:12px;
+      color:var(--muted2);
+      font-size:12.5px;
+      margin-top:8px;
+    }
+    .meta span{
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(2,6,23,.03);
+      border:1px solid var(--border);
+      padding:8px 10px; border-radius:999px;
+    }
+    .hero-media{
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      position:relative;
+      min-height:320px;
+      background:#e5e7eb;
+    }
+    .hero-media img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.01);
+    }
+    .hero-media::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(2,6,23,.00) 0%, rgba(2,6,23,.12) 60%, rgba(2,6,23,.24) 100%);
+      pointer-events:none;
+    }
+    .hero-badge{
+      position:absolute; left:14px; bottom:14px;
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      color:var(--text);
+      font-size:12.5px;
+      display:flex; align-items:center; gap:10px;
+      box-shadow:0 10px 25px rgba(2,6,23,.15);
+    }
+
+    /* Cards / grids */
+    .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .grid-2{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:0 1px 0 rgba(2,6,23,.03);
+      padding:18px;
+    }
+    .card:hover{box-shadow:0 14px 34px rgba(2,6,23,.09)}
+    .card h3{margin:10px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13.5px}
+    .icon{
+      width:40px; height:40px; border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(236,72,153,.14), rgba(99,102,241,.14));
+      border:1px solid rgba(2,6,23,.08);
+    }
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      font-size:12px; color:var(--muted);
+      padding:7px 10px;
+      background:rgba(2,6,23,.03);
+      border:1px solid var(--border);
+      border-radius:999px;
+    }
+
+    .section-title{
+      display:flex; flex-direction:column; gap:8px;
+      margin-bottom:18px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-.01em;
+    }
+    .section-title p{margin:0; color:var(--muted); max-width:72ch}
+
+    /* Work blocks */
+    .work{
+      display:grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .work.reverse{grid-template-columns: 1.05fr .95fr}
+    .work-media{
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:#e5e7eb;
+      min-height:260px;
+      box-shadow:var(--shadow);
+    }
+    .work-media img{width:100%; height:100%; object-fit:cover; display:block}
+    .work-body{display:flex; flex-direction:column; gap:12px}
+    .work-body h3{margin:0; font-size:18px}
+    .work-body p{margin:0; color:var(--muted)}
+    .work-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px}
+
+    /* Embeds */
+    .embed{
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:#fff;
+      box-shadow:0 1px 0 rgba(2,6,23,.03);
+    }
+    .embed iframe{
+      width:100%;
+      border:0;
+      display:block;
+    }
+    .embed.spotify iframe{height:352px}
+    .embed.drive iframe{aspect-ratio:16/9; height:auto; min-height:320px}
+    .embed-caption{
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+      padding:12px 14px;
+      border-top:1px solid var(--border);
+      background:rgba(2,6,23,.02);
+      flex-wrap:wrap;
+    }
+    .embed-caption .left{display:flex; flex-direction:column; gap:2px}
+    .embed-caption .left strong{font-size:13px}
+    .embed-caption .left span{font-size:12px; color:var(--muted)}
+    .embed-caption .right{display:flex; gap:10px; flex-wrap:wrap}
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .gitem{
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:#e5e7eb;
+      position:relative;
+      cursor:pointer;
+      box-shadow:0 1px 0 rgba(2,6,23,.03);
+    }
+    .gitem img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease}
+    .gitem:hover img{transform:scale(1.03)}
+    .g1{grid-column: span 7; aspect-ratio: 16/10}
+    .g2{grid-column: span 5; aspect-ratio: 4/5}
+    .g3{grid-column: span 5; aspect-ratio: 4/5}
+    .g4{grid-column: span 7; aspect-ratio: 16/10}
+
+    /* About */
+    .about{
+      display:grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .about .photo{
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:#e5e7eb;
+      box-shadow:var(--shadow);
+      min-height:320px;
+    }
+    .about .photo img{width:100%; height:100%; object-fit:cover; display:block}
+    .about .bio{
+      padding:18px;
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.75);
+      border:1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .bio p{margin:0 0 10px; color:var(--muted)}
+    .bio p:last-child{margin-bottom:0}
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .contact .panel{
+      padding:20px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:var(--card);
+      box-shadow:0 1px 0 rgba(2,6,23,.03);
+    }
+    .contact h3{margin:0 0 8px}
+    .contact p{margin:0; color:var(--muted)}
+    .contact .lines{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+    .line{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 12px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:rgba(2,6,23,.02);
+      flex-wrap:wrap;
+    }
+    .line strong{font-size:13px}
+    .line a{color:var(--accent2); font-size:13px}
+    footer{
+      padding:26px 0 34px;
+      color:var(--muted2);
+      font-size:12px;
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0; z-index:80;
+      background:rgba(2,6,23,.78);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .lightbox.open{display:flex}
+    .lightbox .frame{
+      max-width:min(1100px, 96vw);
+      max-height:86vh;
+      border-radius:18px;
+      overflow:hidden;
+      background:#0b1220;
+      box-shadow:0 24px 70px rgba(0,0,0,.45);
+      position:relative;
+    }
+    .lightbox img{display:block; width:100%; height:100%; object-fit:contain; background:#0b1220}
+    .lightbox button{
+      position:absolute; top:10px; right:10px;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.10);
+      color:white;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%) translateY(20px);
+      opacity:0; pointer-events:none;
+      transition:all .18s ease;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow:0 20px 60px rgba(2,6,23,.25);
+      padding:12px 14px;
+      border-radius:14px;
+      font-size:13px;
+      color:var(--text);
+      backdrop-filter: blur(10px);
+      max-width:calc(100vw - 24px);
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr; }
+      .hero-media{min-height:260px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .work, .work.reverse{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .embed.drive iframe{min-height:240px}
+      .g1,.g2,.g3,.g4{grid-column: span 12; aspect-ratio: 16/11}
+    }
+    @media (max-width: 840px){
+      .links{display:none}
+      .hamburger{display:inline-flex}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *{transition:none !important}
+    }
+
+    /* Mobile menu panel */
+    .mobile-panel{
+      display:none;
+      padding:12px 0 16px;
+      border-top:1px solid var(--border);
+    }
+    .mobile-panel.open{display:block}
+    .mobile-panel a{
+      display:block;
+      padding:12px 10px;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    .mobile-panel a:hover{background:rgba(2,6,23,.05); color:var(--text)}
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="brand" href="#inicio">
+          <strong>Naza Tondini</strong>
+          <span>Sound Design · Game Audio · Composición</span>
+        </a>
+
+        <div class="links" id="navLinks">
+          <a href="#servicios">Servicios</a>
+          <a href="#musica">Producciones</a>
+          <a href="#sounddesign">Sound Design</a>
+          <a href="#gameaudio">Game Audio</a>
+          <a href="#galeria">Galería</a>
+          <a href="#contacto">Contrataciones</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn small ghost" href="https://open.spotify.com/intl-es/artist/7MKuCK0eMUrcjICKlzS6jS?si=r_JX7bR2TQ6ZRv3590JYZg" target="_blank" rel="noopener">Spotify</a>
+          <a class="btn small primary" href="#contacto">Trabajemos juntos</a>
+          <button class="btn hamburger" id="menuBtn" aria-expanded="false" aria-controls="mobilePanel" aria-label="Abrir menú">
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="#servicios">Servicios</a>
+        <a href="#musica">Producciones</a>
+        <a href="#sounddesign">Sound Design</a>
+        <a href="#gameaudio">Game Audio</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contrataciones</a>
+        <a href="https://www.instagram.com/nazatondini/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="kicker">Disponible para <b>proyectos 2026</b> · remoto/presencial</div>
+          <h1>Diseño sonoro y música a medida para crear mundos que se sienten.</h1>
+          <p class="lead">
+            Soy Nazareno (Naza) Tondini. Trabajo en <b>sound design</b>, <b>game audio</b> y <b>composición/arreglos</b>.
+            Acompaño a equipos creativos desde la idea hasta la entrega final: identidad sonora, atmósferas, sistemas adaptativos y mix/master.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contacto">Pedir disponibilidad</a>
+            <a class="btn" href="mailto:nazareno@mendoza.edu.ar">Escribirme por mail</a>
+            <button class="btn" data-share="https://open.spotify.com/intl-es/artist/7MKuCK0eMUrcjICKlzS6jS?si=r_JX7bR2TQ6ZRv3590JYZg">Compartir portfolio</button>
+          </div>
+
+          <div class="meta">
+            <span>🎧 Soundscapes · Foley · SFX</span>
+            <span>🎮 Wwise · Unity · Audio adaptativo</span>
+            <span>🎼 Composición · Arreglos · Producción</span>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-label="Foto destacada">
+          <img src="./img/hero.jpg" alt="Escena en vivo al aire libre" loading="eager" />
+          <div class="hero-badge">
+            <b>Portfolio profesional</b> · trabajos seleccionados + demos
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Servicios</h2>
+          <p>Ofrezco un servicio claro, comunicable y orientado a resultados: escuchar el brief, proponer opciones y entregar audio listo para publicar.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">🎧</div>
+            <h3>Sound Design</h3>
+            <p>Creación de atmósferas y SFX que construyen mundos inmersivos.</p>
+            <div class="tagrow">
+              <span class="tag">Soundscapes</span>
+              <span class="tag">Foley & SFX</span>
+              <span class="tag">Soundtracks</span>
+              <span class="tag">Mix</span>
+              <span class="tag">Master</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">🎮</div>
+            <h3>Game Audio</h3>
+            <p>Implementación técnica en Wwise/Unity. Sistemas de audio adaptativo.</p>
+            <div class="tagrow">
+              <span class="tag">Technical Sound Designer</span>
+              <span class="tag">Audio Programmer</span>
+              <span class="tag">Dynamic audio systems</span>
+              <span class="tag">Wwise</span>
+              <span class="tag">Unity</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">🎼</div>
+            <h3>Composition & Arrangement</h3>
+            <p>Música a medida para cine y teatro. Arreglos orquestales y texturas minimalistas.</p>
+            <div class="tagrow">
+              <span class="tag">Soundtracks</span>
+              <span class="tag">Arrangement</span>
+              <span class="tag">Music Production</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="musica" class="section tight">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Producciones musicales</h2>
+          <p>Dos trabajos disponibles en Spotify. Si te interesa una búsqueda sonora similar (o todo lo contrario), lo conversamos.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="embed spotify">
+            <iframe title="Episodio Piloto (2024) — Spotify" src="https://open.spotify.com/embed/album/2nfmFAc7ezbzGtfCxlwdTC?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            <div class="embed-caption">
+              <div class="left">
+                <strong>Episodio Piloto (2024)</strong>
+                <span>Álbum · Spotify</span>
+              </div>
+              <div class="right">
+                <a class="btn small primary" href="https://open.spotify.com/intl-es/album/2nfmFAc7ezbzGtfCxlwdTC?si=OQ-ybW3kS66H-a2nKKYEjg&nd=1&dlsi=76255fe7556245a4" target="_blank" rel="noopener">Escuchar en Spotify</a>
+                <button class="btn small" data-share="https://open.spotify.com/intl-es/album/2nfmFAc7ezbzGtfCxlwdTC?si=OQ-ybW3kS66H-a2nKKYEjg&nd=1&dlsi=76255fe7556245a4">Compartir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="embed spotify">
+            <iframe title="DesNudos (2025) — Spotify" src="https://open.spotify.com/embed/album/34FxwfY2jYqsk5rTFudyBo?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            <div class="embed-caption">
+              <div class="left">
+                <strong>DesNudos (2025)</strong>
+                <span>Álbum · Spotify</span>
+              </div>
+              <div class="right">
+                <a class="btn small primary" href="https://open.spotify.com/intl-es/album/34FxwfY2jYqsk5rTFudyBo?si=YH8tMKDATjmGduHfMOhXww&nd=1&dlsi=ecec0afa41744c55" target="_blank" rel="noopener">Escuchar en Spotify</a>
+                <button class="btn small" data-share="https://open.spotify.com/intl-es/album/34FxwfY2jYqsk5rTFudyBo?si=YH8tMKDATjmGduHfMOhXww&nd=1&dlsi=ecec0afa41744c55">Compartir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work" style="margin-top:16px">
+          <div class="work-media" aria-hidden="true">
+            <img src="./img/ep_episodio_piloto.jpg" alt="Portada Episodio Piloto" loading="lazy" />
+          </div>
+          <div class="work-body card">
+            <h3>¿Qué hago cuando compongo?</h3>
+            <p>
+              Trabajo con referencias, paletas tímbricas y objetivos narrativos. Armo bocetos rápidos,
+              valido dirección y luego desarrollo versión final con mix/master listo para distribución.
+            </p>
+            <div class="work-actions">
+              <a class="btn primary" href="mailto:nazareno@mendoza.edu.ar?subject=Consulta%20-%20Producciones%20musicales">Solicitar presupuesto</a>
+              <a class="btn" href="https://open.spotify.com/intl-es/artist/7MKuCK0eMUrcjICKlzS6jS?si=r_JX7bR2TQ6ZRv3590JYZg" target="_blank" rel="noopener">Ver perfil en Spotify</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sounddesign" class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Sound Design</h2>
+          <p>Tres piezas de referencia (Drive). Si necesitás versiones alternativas, stems o ajustes por iteración, lo incluyo en el proceso.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="embed drive">
+            <iframe title="Sound Design 01 — Drive" src="https://drive.google.com/file/d/1qPuuUEymghao6ziI-FSTfuzBZ2aL3P6s/preview" allow="autoplay" loading="lazy"></iframe>
+            <div class="embed-caption">
+              <div class="left">
+                <strong>Sound Design · Demo 01</strong>
+                <span>Video · Drive</span>
+              </div>
+              <div class="right">
+                <a class="btn small primary" href="https://drive.google.com/file/d/1qPuuUEymghao6ziI-FSTfuzBZ2aL3P6s/view?usp=sharing" target="_blank" rel="noopener">Abrir</a>
+                <button class="btn small" data-share="https://drive.google.com/file/d/1qPuuUEymghao6ziI-FSTfuzBZ2aL3P6s/view?usp=sharing">Compartir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="embed drive">
+            <iframe title="Sound Design 02 — Drive" src="https://drive.google.com/file/d/1wGHDtJ_ph3MLPKEFRlAP42USy5I56sBt/preview" allow="autoplay" loading="lazy"></iframe>
+            <div class="embed-caption">
+              <div class="left">
+                <strong>Sound Design · Demo 02</strong>
+                <span>Video · Drive</span>
+              </div>
+              <div class="right">
+                <a class="btn small primary" href="https://drive.google.com/file/d/1wGHDtJ_ph3MLPKEFRlAP42USy5I56sBt/view" target="_blank" rel="noopener">Abrir</a>
+                <button class="btn small" data-share="https://drive.google.com/file/d/1wGHDtJ_ph3MLPKEFRlAP42USy5I56sBt/view">Compartir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="embed drive">
+            <iframe title="Sound Design 03 — Drive" src="https://drive.google.com/file/d/1apLaF9lEyAPYeeUmWFQ3BKqFO0YAWOAp/preview" allow="autoplay" loading="lazy"></iframe>
+            <div class="embed-caption">
+              <div class="left">
+                <strong>Sound Design · Demo 03</strong>
+                <span>Video · Drive</span>
+              </div>
+              <div class="right">
+                <a class="btn small primary" href="https://drive.google.com/file/d/1apLaF9lEyAPYeeUmWFQ3BKqFO0YAWOAp/view" target="_blank" rel="noopener">Abrir</a>
+                <button class="btn small" data-share="https://drive.google.com/file/d/1apLaF9lEyAPYeeUmWFQ3BKqFO0YAWOAp/view">Compartir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-body card">
+            <h3>Cómo trabajo</h3>
+            <p>
+              Partimos de una intención: emoción, ritmo, textura y espacio. Construyo biblioteca de recursos,
+              diseño capas (ambientes, foley, SFX, musicalidad) y cierro con mezcla y master según el destino.
+            </p>
+            <div class="tagrow">
+              <span class="tag">Entregas: stems / full mix</span>
+              <span class="tag">Iteraciones acordadas</span>
+              <span class="tag">Calidad broadcast/streaming</span>
+            </div>
+            <div class="work-actions" style="margin-top:12px">
+              <a class="btn primary" href="mailto:nazareno@mendoza.edu.ar?subject=Consulta%20-%20Sound%20Design">Quiero un diseño sonoro</a>
+              <button class="btn" data-share="mailto:nazareno@mendoza.edu.ar">Compartir contacto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameaudio" class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Game Audio</h2>
+          <p>Implementación y sistemas adaptativos. Demo técnica en Drive + proyectos de JAM (links disponibles para compartir con el cliente).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="embed drive">
+            <iframe title="Game Audio — Demo técnica (Drive)" src="https://drive.google.com/file/d/1qxH0KqbrAO7nn4o6VZ4GMQKV3B8VSfWn/preview" allow="autoplay" loading="lazy"></iframe>
+            <div class="embed-caption">
+              <div class="left">
+                <strong>Game Audio · Demo técnica</strong>
+                <span>Video · Drive</span>
+              </div>
+              <div class="right">
+                <a class="btn small primary" href="https://drive.google.com/file/d/1qxH0KqbrAO7nn4o6VZ4GMQKV3B8VSfWn/view?usp=sharing" target="_blank" rel="noopener">Abrir</a>
+                <button class="btn small" data-share="https://drive.google.com/file/d/1qxH0KqbrAO7nn4o6VZ4GMQKV3B8VSfWn/view?usp=sharing">Compartir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Proyectos de JAM</h3>
+            <p>Dos juegos realizados en JAM (demo y repositorio). Puedo compartir los links en una respuesta de mail o por WhatsApp según el cliente.</p>
+            <div class="tagrow">
+              <span class="tag">Wwise</span>
+              <span class="tag">Unity</span>
+              <span class="tag">Audio adaptativo</span>
+              <span class="tag">Control de versiones</span>
+            </div>
+            <div class="work-actions" style="margin-top:12px">
+              <a class="btn primary" href="#contacto">Pedir links de JAM</a>
+              <button class="btn" data-share="https://open.spotify.com/intl-es/artist/7MKuCK0eMUrcjICKlzS6jS?si=r_JX7bR2TQ6ZRv3590JYZg">Compartir perfil</button>
+            </div>
+            <p style="margin-top:10px; font-size:12.5px; color:var(--muted2)">
+              Nota: si querés, agrego aquí los links exactos de los 2 juegos apenas me los compartas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Galería</h2>
+          <p>Imágenes de trabajo y escena. Click para ampliar.</p>
+        </div>
+
+        <div class="gallery" aria-label="Galería de imágenes">
+          <div class="gitem g1" data-full="./img/hero2.jpg"><img src="./img/hero2.jpg" alt="Escena en vivo" loading="lazy" /></div>
+          <div class="gitem g2" data-full="./img/portrait.jpg"><img src="./img/portrait.jpg" alt="Retrato en escena" loading="lazy" /></div>
+          <div class="gitem g3" data-full="./img/bw_live.jpg"><img src="./img/bw_live.jpg" alt="Foto en blanco y negro tocando guitarra" loading="lazy" /></div>
+          <div class="gitem g4" data-full="./img/band.jpg"><img src="./img/band.jpg" alt="Foto de banda en interior" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Sobre mí</h2>
+          <p>Un resumen corto y humano para que el cliente sepa quién está del otro lado.</p>
+        </div>
+
+        <div class="about">
+          <div class="photo">
+            <img src="./img/portrait2.jpg" alt="Retrato de Naza Tondini" loading="lazy" />
+          </div>
+          <div class="bio">
+            <p>
+              Me interesa el audio como forma de narración: cómo un detalle (un foley, una textura, un espacio)
+              cambia lo que sentimos. Trabajo con criterio musical y técnico para que el sonido no “acompañe”,
+              sino que construya.
+            </p>
+            <p>
+              En proyectos interactivos, implemento sistemas que responden al juego (estados, parámetros, transiciones)
+              para lograr dinámicas orgánicas. En música, compongo y arreglo buscando identidad y una producción cuidada.
+            </p>
+            <p>
+              Si tenés una idea (juego, corto, instalación, obra, pieza audiovisual), me escribís y lo armamos.
+            </p>
+            <div class="work-actions" style="margin-top:12px">
+              <a class="btn primary" href="mailto:nazareno@mendoza.edu.ar">Contactar</a>
+              <a class="btn" href="https://www.instagram.com/nazatondini/" target="_blank" rel="noopener">Ver Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Contrataciones</h2>
+          <p>Para presupuestos o disponibilidad, escribime. Respondo con preguntas clave y una propuesta de trabajo clara.</p>
+        </div>
+
+        <div class="contact">
+          <div class="panel">
+            <h3>Hablemos de tu proyecto</h3>
+            <p>Contame formato, duración, referencias y fecha de entrega. Si hay material previo, lo reviso.</p>
+
+            <div class="lines">
+              <div class="line">
+                <div>
+                  <strong>Email</strong><br/>
+                  <a href="mailto:nazareno@mendoza.edu.ar">nazareno@mendoza.edu.ar</a>
+                </div>
+                <button class="btn small" data-copy="nazareno@mendoza.edu.ar">Copiar</button>
+              </div>
+
+              <div class="line">
+                <div>
+                  <strong>Instagram</strong><br/>
+                  <a href="https://www.instagram.com/nazatondini/" target="_blank" rel="noopener">@nazatondini</a>
+                </div>
+                <button class="btn small" data-share="https://www.instagram.com/nazatondini/">Compartir</button>
+              </div>
+
+              <div class="line">
+                <div>
+                  <strong>Spotify</strong><br/>
+                  <a href="https://open.spotify.com/intl-es/artist/7MKuCK0eMUrcjICKlzS6jS?si=r_JX7bR2TQ6ZRv3590JYZg" target="_blank" rel="noopener">Perfil de artista</a>
+                </div>
+                <button class="btn small" data-share="https://open.spotify.com/intl-es/artist/7MKuCK0eMUrcjICKlzS6jS?si=r_JX7bR2TQ6ZRv3590JYZg">Compartir</button>
+              </div>
+            </div>
+
+            <div class="hero-actions" style="margin-top:14px">
+              <a class="btn primary" href="mailto:nazareno@mendoza.edu.ar?subject=Consulta%20-%20Proyecto%20audio&body=Hola%20Naza%2C%20te%20escribo%20por...%0A%0AFormato%3A%0ADuraci%C3%B3n%3A%0AFecha%20de%20entrega%3A%0AReferencias%3A%0A">Enviar consulta</a>
+              <button class="btn" data-share="mailto:nazareno@mendoza.edu.ar">Compartir mail</button>
+            </div>
+          </div>
+
+          <div class="panel" style="background:linear-gradient(135deg, rgba(236,72,153,.10), rgba(99,102,241,.10));">
+            <h3>Checklist para un buen brief</h3>
+            <p style="margin-bottom:12px">Si me mandás esto, puedo presupuestar rápido y con precisión.</p>
+            <div class="tagrow">
+              <span class="tag">¿Qué emoción buscamos?</span>
+              <span class="tag">Duración / formato</span>
+              <span class="tag">Plataforma destino</span>
+              <span class="tag">Referencias</span>
+              <span class="tag">Fecha y entregables</span>
+              <span class="tag">Iteraciones</span>
+            </div>
+
+            <div class="work-media" style="margin-top:14px; min-height:220px">
+              <img src="./img/live2.jpg" alt="Foto en vivo" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        © <span id="year"></span> Naza Tondini · Portfolio · <a href="#inicio" style="color:var(--accent2)">Volver arriba</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="frame">
+      <button id="closeLb" aria-label="Cerrar">✕</button>
+      <img id="lbImg" alt="" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobilePanel = document.getElementById('mobilePanel');
+    if(menuBtn){
+      menuBtn.addEventListener('click', () => {
+        const open = mobilePanel.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.textContent = open ? '✕' : '☰';
+      });
+    }
+
+    // Active section highlight
+    const navLinks = [...document.querySelectorAll('#navLinks a')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          navLinks.forEach(l => l.classList.remove('active'));
+          const id = '#' + entry.target.id;
+          const active = navLinks.find(l => l.getAttribute('href') === id);
+          if(active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-55% 0px -40% 0px', threshold: 0.01 });
+    sections.forEach(s => obs.observe(s));
+
+    // Lightbox gallery
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const closeLb = document.getElementById('closeLb');
+    document.querySelectorAll('.gitem').forEach(el => {
+      el.addEventListener('click', () => {
+        const src = el.getAttribute('data-full');
+        lbImg.src = src;
+        lb.classList.add('open');
+      });
+    });
+    function closeLightbox(){
+      lb.classList.remove('open');
+      lbImg.src = '';
+    }
+    closeLb.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+
+    // Toast helpers
+    const toast = document.getElementById('toast');
+    let toastT = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(()=>toast.classList.remove('show'), 2200);
+    }
+
+    // Copy buttons
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try{
+          await navigator.clipboard.writeText(btn.getAttribute('data-copy'));
+          showToast('Copiado al portapapeles');
+        }catch{
+          showToast('No se pudo copiar. Copiá manualmente.');
+        }
+      });
+    });
+
+    // Share buttons
+    async function shareLink(url){
+      try{
+        if(navigator.share){
+          await navigator.share({ url });
+          showToast('Compartido');
+        } else {
+          await navigator.clipboard.writeText(url);
+          showToast('Link copiado');
+        }
+      }catch{
+        // user cancelled or blocked
+      }
+    }
+    document.querySelectorAll('[data-share]').forEach(btn => {
+      btn.addEventListener('click', () => shareLink(btn.getAttribute('data-share')));
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
